@@ -17,7 +17,11 @@
 | `templates/monthly-review-blank.html` | 可直接改的样板页（示例数据） |
 | `scripts/check_page.py` | 页面结构与版式自检（19 项） |
 | `scripts/check_clean.py` | 脱敏检查 |
-| `scripts/check_continuity.py` | 月份连续性检查 |
+| `scripts/check_continuity.py` | 月份连续性检查（先从记录里找最早月份） |
+| `scripts/where.py` | 月报放哪：有库进 `principal/`，多库让你选，不静默兜底 |
+| `scripts/check_update.py` | 版本与模板样式是否最新、是否被改过 |
+| `scripts/doctor.py` | 体检：装了几份、各什么版本、月报散落何处 |
+| `scripts/selftest.py` | 冒烟测试：六个脚本各真跑一遍，抓崩溃 |
 
 ## 三条不许
 

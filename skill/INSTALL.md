@@ -2,15 +2,21 @@
 
 三步装好，十分钟内能出第一份月报。
 
-## 1. 放好目录
+## 1. 定月报放哪（不要自己建目录）
 
-把整个技能目录放到你的技能路径下（例如 `skills/consulting/monthly-growth-review/`），然后建一个放月报的目录：
+先让脚本算，不要凭猜：
 
 ```
-mkdir -p <你的库>/monthly-review
+python3 scripts/where.py
 ```
 
-`<你的库>` 就是后面所有命令里的 `--base`。
+它会找你的库（有 `principal/` 的目录），建议 `<你的库>/principal/monthly-review`；找不到库才退到家目录。确认后固定：
+
+```
+python3 scripts/where.py --base "<确认后的路径>"
+```
+
+这个路径就是后面所有命令里的 `--base`。**不要放进技能安装目录，也不要自己造一个 `monthly-review`。**
 
 ## 2. 抄一份模板
 
@@ -29,7 +35,7 @@ python3 scripts/check_clean.py <你的库>/monthly-review/2026-01-月度成长�
 python3 scripts/check_continuity.py --base <你的库>/monthly-review --start 2026-01
 ```
 
-三条全绿才算完成。`check_page` 查结构与版式，`check_clean` 查有没有漏出来的真名、路径、电话，`check_continuity` 查月份有没有断。
+三条全绿才算完成。改了任何脚本，再跑一次 `python3 scripts/selftest.py`（六个脚本各真跑一遍）；怀疑装重了，跑 `python3 scripts/doctor.py` 看装了几份、版本是否一致。`check_page` 查结构与版式，`check_clean` 查有没有漏出来的真名、路径、电话，`check_continuity` 查月份有没有断。
 
 ## 4. 挂定时任务（说一次，以后自动）
 

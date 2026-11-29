@@ -3,7 +3,7 @@
   "version": "1.1.8",
   "description": "Monthly growth review skill for AI agents: five-level progress, external/internal split, continuity checks, month-end automation. Beta.",
   "bin": {
-    "monthly-growth-review-install": "bin/install.js"
+    "monthly-growth-review": "bin/install.js"
   },
   "files": [
     "bin/",
