@@ -31,10 +31,15 @@ npx -y monthly-growth-review@<版本> --target /tmp/check-install   # 空目录�
 
 同一个版本号发两次会报 409。npm 上已发布的版本撤不回，只能 `npm deprecate` 标记。
 
-## 安装路径冲突
+## 安装路径冲突（本机维护者适用）
 
-对外技能与自用技能同名时，装到同一路径会互相覆盖。装对外版本用独立目录：
+对外技能与自用技能同名，都叫 `monthly-growth-review`。装进同一个技能根，后装的会把先装的覆盖掉。
+
+不要另建 `skills-public` 之类的目录——它不在 agent 的技能加载路径里，装了也读不到。
+
+维护者本机的做法：自用版本留在技能根；对外版本只在仓库里维护，不装。需要本地验安装时，用临时目录，验完就删：
 
 ```bash
-AGENT_SKILLS_DIR=~/skills-public npx monthly-growth-review
+npx -y monthly-growth-review@<版本> --target /tmp/mgr-check
+rm -rf /tmp/mgr-check
 ```
