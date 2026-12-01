@@ -37,9 +37,9 @@ python3 scripts/check_continuity.py --base <你的库>/monthly-review --start 20
 
 三条全绿才算完成。改了任何脚本，再跑一次 `python3 scripts/selftest.py`（六个脚本各真跑一遍）；怀疑装重了，跑 `python3 scripts/doctor.py` 看装了几份、版本是否一致。`check_page` 查结构与版式，`check_clean` 查有没有漏出来的真名、路径、电话，`check_continuity` 查月份有没有断。
 
-## 4. 挂定时任务（说一次，以后自动）
+## 4. 挂定时任务（这一节不许跳过）
 
-交给你的 AI 助手（或自己配 cron），要求写死这五条：
+**只装文件不建任务，等于没装完。**交给你的 AI 助手（或自己配 cron），写死这五条：
 
 1. 每月**最后一天 21:00** 触发（cron `0 21 28-31 * *`）；不是最后一天就静默，不发任何字。
 2. 启动先跑 `check_continuity.py`，缺哪月补哪月，不许跳月。
